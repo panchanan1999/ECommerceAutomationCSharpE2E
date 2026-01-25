@@ -1,5 +1,6 @@
 ﻿using NopCommerceAutomation.Utilities;
 using OpenQA.Selenium;
+using SeleniumExtras.PageObjects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,11 +9,68 @@ using System.Threading.Tasks;
 
 namespace NopCommerceAutomation.Pages
 {
-    public class Registerpage :Base 
+    public class Registerpage 
     {
+        private IWebDriver driver;
+        public Registerpage(IWebDriver driver)
+        {
+            this.driver = driver;
+            PageFactory.InitElements(driver, this);
+        }
+        [FindsBy(How = How.Id, Using = "gender-male")]
+        public IWebElement GenderMale { get; set; }
+        [FindsBy(How = How.Id, Using = "FirstName")]
+        public IWebElement FirstName { get; set; }
+        [FindsBy(How = How.Id, Using = "LastName")]
+        public IWebElement LastName { get; set; }
+        [FindsBy(How = How.Id, Using = "Email")]
+        public IWebElement Email { get; set; }
+        [FindsBy(How = How.Id, Using = "Company")]
+        public IWebElement Company { get; set; }
+        [FindsBy(How = How.Id, Using = "Password")]
+        public IWebElement pass { get; set; }
+        [FindsBy(How = How.Id, Using = "ConfirmPassword")]
+        public IWebElement ConfirmPassword { get; set; }
+        [FindsBy(How = How.Id, Using = "register-button")]
+        public IWebElement RegisterButton { get; set; }
+
         // Test implementation for registration page
-            // Personal details
-            public By genderMale = By.Id("gender-male");
+        public void GenderMaleClick()
+        {
+           GenderMale.Click();
+        }
+        public void EnterFirstName(string firstName)
+        {
+            FirstName.SendKeys(firstName);
+        }
+        public void EnterLastName(string lastName)
+        {
+            LastName.SendKeys(lastName);
+        }
+        public void EnterEmail(string email)
+        {
+            Email.SendKeys(email);
+        }
+        public void EnterCompany(string company)
+        {
+            Company.SendKeys(company);
+        }
+        public void EnterPassword(string password)
+        {
+            pass.SendKeys(password);
+        }
+        public void EnterConfirmPassword(string confirmPassword)
+        {
+            ConfirmPassword.SendKeys(confirmPassword);
+        }
+        public void ClickRegisterButton()
+        {
+            RegisterButton.Click();
+        }
+
+        // Personal details
+        /*
+        public By genderMale = By.Id("gender-male");
             By genderFemale = By.Id("gender-female");
             By firstName = By.Id("FirstName");
             By lastName = By.Id("LastName");
@@ -39,5 +97,6 @@ namespace NopCommerceAutomation.Pages
             pass.SendKeys("Test@1234");
             driver.FindElement(confirmPassword).SendKeys("Test@1234");
             driver.FindElement(registerButton).Click();
+        */
     }
 }
