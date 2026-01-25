@@ -2,6 +2,7 @@
 using SeleniumExtras.PageObjects;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,8 +14,16 @@ namespace NopCommerceAutomation.Pages
         private IWebDriver driver;
         public LoginPage(IWebDriver driver)
         {
+           var loginurl=ConfigurationManager.AppSettings["loginurl"];
+
             this.driver = driver;
+            if(!driver.Url.Contains("login"))
+            {
+                driver.Navigate().GoToUrl(loginurl);
+                driver.Manage().Window.Maximize();
+            }
             PageFactory.InitElements(driver, this);
+
         }
         [FindsBy(How = How.XPath, Using = "//a[normalize-space()='Log in']")]
         public IWebElement LoginLink { get; set; }

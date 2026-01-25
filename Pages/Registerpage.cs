@@ -1,12 +1,11 @@
-﻿using NopCommerceAutomation.Utilities;
-using OpenQA.Selenium;
+﻿using OpenQA.Selenium;
 using SeleniumExtras.PageObjects;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 namespace NopCommerceAutomation.Pages
 {
     public class Registerpage 
@@ -15,6 +14,12 @@ namespace NopCommerceAutomation.Pages
         public Registerpage(IWebDriver driver)
         {
             this.driver = driver;
+            var registerurl = ConfigurationManager.AppSettings["registerurl"];
+            if (!driver.Url.Contains("register"))
+            {
+                driver.Navigate().GoToUrl(registerurl);
+                driver.Manage().Window.Maximize();
+            }
             PageFactory.InitElements(driver, this);
         }
         [FindsBy(How = How.Id, Using = "gender-male")]
