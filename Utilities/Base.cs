@@ -13,7 +13,7 @@ namespace NopCommerceAutomation.Utilities
     public class Base
     {
         protected IWebDriver driver;
-        public WebDriverWait wait;
+        protected WebDriverWait wait;
 
         [SetUp]
         public void Invokebrowser()
@@ -21,25 +21,23 @@ namespace NopCommerceAutomation.Utilities
             
             // Read from App.config
             string browserName = ConfigurationManager.AppSettings["browser"];
-            string url = ConfigurationManager.AppSettings["url"];
+            
 
             // Optional: debug output
-            Console.WriteLine($"[CONFIG] browser = '{browserName}', url = '{url}'");
+           // Console.WriteLine($"[CONFIG] browser = '{browserName}', url = '{url}'");
 
             // Initialize browser
             InitBrowser(browserName);
 
             // Navigate to URL
-            if (string.IsNullOrWhiteSpace(url))
-                throw new ArgumentException("URL is null or empty in App.config (key: 'url')", nameof(url));
+            //if (string.IsNullOrWhiteSpace(url))
+             //   throw new ArgumentException("URL is null or empty in App.config (key: 'url')", nameof(url));
 
-            driver.Navigate().GoToUrl(url);
-            driver.Manage().Window.Maximize();
+            //driver.Navigate().GoToUrl(url);
+            //driver.Manage().Window.Maximize();
         }
-        public IWebDriver getDriver()
-        {
-            return driver;
-        }
+        
+
         private void InitBrowser(string browser)
         {
             if (string.IsNullOrWhiteSpace(browser))
