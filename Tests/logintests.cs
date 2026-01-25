@@ -1,19 +1,18 @@
-﻿using NopCommerceAutomation.Utilities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using NopCommerceAutomation.Pages;
+using NopCommerceAutomation.Utilities;
 
 namespace NopCommerceAutomation.Tests
 {
-    public class logintests:Base
+    public class logintests : Base
     {
+        protected LoginPage loginPage => new LoginPage(driver);
         [Test]
         public void loginTest1()
         {
-          string s= driver.Title;
-            Console.WriteLine(s);
+            //loginPage.ClickLoginLink();
+            loginPage.EnterEmail("ronimandal848@gmail.com");
+            loginPage.EnterPassword("Roni@1234");
+            loginPage.ClickLoginButton();
         }
 
     }

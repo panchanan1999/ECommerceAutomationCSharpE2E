@@ -12,13 +12,13 @@ namespace NopCommerceAutomation.Utilities
 {
     public class Base
     {
-        public IWebDriver driver;
+        protected IWebDriver driver;
         public WebDriverWait wait;
 
         [SetUp]
         public void Invokebrowser()
         {
-            wait=new WebDriverWait(driver,TimeSpan.FromSeconds(10));
+            
             // Read from App.config
             string browserName = ConfigurationManager.AppSettings["browser"];
             string url = ConfigurationManager.AppSettings["url"];
@@ -36,7 +36,10 @@ namespace NopCommerceAutomation.Utilities
             driver.Navigate().GoToUrl(url);
             driver.Manage().Window.Maximize();
         }
-
+        public IWebDriver getDriver()
+        {
+            return driver;
+        }
         private void InitBrowser(string browser)
         {
             if (string.IsNullOrWhiteSpace(browser))
